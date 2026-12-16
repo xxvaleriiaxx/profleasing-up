@@ -1,0 +1,23 @@
+# Источники изображений оборудования
+
+- `backhoe_loader.jpg` - File:Caterpillar backhoe loader at construction site in Sunnyvale, back view.jpg | автор: Grendelkhan | лицензия: CC BY-SA 3.0 | https://commons.wikimedia.org/wiki/File:Caterpillar_backhoe_loader_at_construction_site_in_Sunnyvale,_back_view.jpg
+- `mini_excavator.jpg` - File:JCB compact excavator, 2013.JPG | автор: High Contrast | лицензия: CC BY 3.0 de | https://commons.wikimedia.org/wiki/File:JCB_compact_excavator,_2013.JPG
+- `bulldozer.jpg` - File:Komatsu bulldozer pushing coal in Power plant Ljubljana (winter 2017).jpg | автор: Petar Milošević | лицензия: CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Komatsu_bulldozer_pushing_coal_in_Power_plant_Ljubljana_(winter_2017).jpg
+- `motor_grader.jpg` - File:Budowa Velostrady nr 6 - odcinek Katowice Brynów - Katowice Brynów, wyrównywarka oraz walec podczas pracy.jpg | автор: Krzysztof Popławski | лицензия: CC BY 4.0 | https://commons.wikimedia.org/wiki/File:Budowa_Velostrady_nr_6_-_odcinek_Katowice_Bryn%C3%B3w_-_Katowice_Bryn%C3%B3w,_wyr%C3%B3wnywarka_oraz_walec_podczas_pracy.jpg
+- `road_roller.jpg` - File:Caterpillar CB54B roller on dirt lot in Campbell.jpg | автор: Grendelkhan | лицензия: CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Caterpillar_CB54B_roller_on_dirt_lot_in_Campbell.jpg
+- `tower_crane.jpg` - File:Red Tower Crane - Knoxville, Tennessee - October 18, 2014.jpg | автор: Lee Ann Ratledge | лицензия: CC BY 4.0 | https://commons.wikimedia.org/wiki/File:Red_Tower_Crane_-_Knoxville,_Tennessee_-_October_18,_2014.jpg
+- `truck_crane.jpg` - File:A Liebherr LTM 1500-8.1 crane truck in Taiwan 01.jpg | автор: Tbatb | лицензия: CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:A_Liebherr_LTM_1500-8.1_crane_truck_in_Taiwan_01.jpg
+- `dump_truck.jpg` - File:Mercedes-Benz Arocs - dump truck version (1).JPG | автор: High Contrast | лицензия: CC BY 3.0 de | https://commons.wikimedia.org/wiki/File:Mercedes-Benz_Arocs_-_dump_truck_version_(1).JPG
+- `concrete_mixer.jpg` - File:Mercedes-Benz Axor based cement mixer truck.JPG | автор: High Contrast | лицензия: CC BY 3.0 de | https://commons.wikimedia.org/wiki/File:Mercedes-Benz_Axor_based_cement_mixer_truck.JPG
+- `concrete_pump.jpg` - File:Putzmeister M43 Concrete Pump Truck 02.jpg | автор: LubGua987 | лицензия: CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Putzmeister_M43_Concrete_Pump_Truck_02.jpg
+- `telehandler.jpg` - File:Telehandler 3 tonne with Stabilisers.jpg | автор: ERab123 | лицензия: CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Telehandler_3_tonne_with_Stabilisers.jpg
+- `forklift.jpg` - File:Toyota forklift 25 RSA 2003.jpg | автор: Ossewa | лицензия: CC BY 4.0 | https://commons.wikimedia.org/wiki/File:Toyota_forklift_25_RSA_2003.jpg
+- `generator.jpg` - File:BRS 40 kVA generator.jpg | автор: EPO | лицензия: Attribution | https://commons.wikimedia.org/wiki/File:BRS_40_kVA_generator.jpg
+- `welding_unit.jpg` - File:CO2 welding machine.jpg | автор: Sunnybansodeva | лицензия: CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:CO2_welding_machine.jpg
+- `skid_steer.jpg` - File:Bobcat S650 - Massachusetts.jpg | автор: Daderot | лицензия: CC0 | https://commons.wikimedia.org/wiki/File:Bobcat_S650_-_Massachusetts.jpg
+- `asphalt_paver.jpg` - File:Vögele Super 1303-3i paver and asphalt roller (1).jpg | автор: Peulle | лицензия: CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:V%C3%B6gele_Super_1303-3i_paver_and_asphalt_roller_(1).jpg
+- `road_milling.jpg` - File:Wirtgen W 210 Fi cold planer milling asphalt road.png | автор: P$CZ\%bsawj8V8u% | лицензия: CC0 | https://commons.wikimedia.org/wiki/File:Wirtgen_W_210_Fi_cold_planer_milling_asphalt_road.png
+- `excavator_pc300.jpg` - File:Yellow komatsu excavator IMG 1487.jpg | автор: Gregory Garnich | лицензия: CC BY 2.0 | https://commons.wikimedia.org/wiki/File:Yellow_komatsu_excavator_IMG_1487.jpg
+- `manipulator.jpg` - File:Mitsubishi Fuso Super Great FS Self Loader with Boom Crane Truck 2017.jpg | автор: Captainmorlypogi1959 | лицензия: CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Mitsubishi_Fuso_Super_Great_FS_Self_Loader_with_Boom_Crane_Truck_2017.jpg
+- `reach_stacker.jpg` - File:Kalmar DRG450 Containerstapler in Bremen (2024).jpg | автор: JoachimKohler-HB | лицензия: CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Kalmar_DRG450_Containerstapler_in_Bremen_(2024).jpg
+- `loader.jpg` - File:Caterpillar 950k Wheel Loader.jpg | автор: Matthew T Rader | лицензия: CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Caterpillar_950k_Wheel_Loader.jpg

@@ -1,0 +1,6 @@
+.idea/
+api/debug.log
+api/db_error.log
+*.log
+.DS_Store
+Thumbs.db

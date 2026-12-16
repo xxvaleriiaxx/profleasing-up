@@ -1,0 +1,11 @@
+<Files "debug.log">
+    Require all denied
+</Files>
+
+# Запрет листинга директории
+Options -Indexes
+
+# Служебные JSON-ответы API не должны индексироваться
+<IfModule mod_headers.c>
+    Header set X-Robots-Tag "noindex, nofollow"
+</IfModule>
