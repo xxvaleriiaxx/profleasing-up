@@ -14,6 +14,43 @@ function escapeHtml(str) {
     });
 }
 
+function uniqueProducts(products) {
+    return (products || []).filter((p, i, arr) =>
+        arr.findIndex(x => Number(x.id) === Number(p.id)) === i
+    );
+}
+
+const DEFAULT_META = {
+    title: 'ПрофиЛизинг — лизинг строительной техники с выкупом',
+    description: 'Каталог из 25 единиц техники: экскаваторы, краны, погрузчики.',
+    image: 'https://profleasing.great-site.net/uploads/og-cover.jpg',
+    url: 'https://profleasing.great-site.net/'
+};
+
+function setMetaContent(selector, content) {
+    const el = document.querySelector(selector);
+    if (el) el.setAttribute('content', content);
+}
+
+function updatePageMeta(product) {
+    if (product) {
+        const title = `${product.name} в лизинг — от ${formatPrice(product.monthly_payment)} ₽/мес`;
+        const desc = `Полная стоимость ${formatPrice(product.price)} ₽, аванс ${product.advance_percent} %, срок от ${product.lease_term_min} месяцев. Рассчитайте платёж онлайн.`;
+        document.title = `${product.name} — ПрофиЛизинг`;
+        setMetaContent('meta[property="og:type"]', 'product');
+        setMetaContent('meta[property="og:title"]', title);
+        setMetaContent('meta[property="og:description"]', desc);
+        setMetaContent('meta[property="og:url"]', `https://profleasing.great-site.net/#/product/${product.id}`);
+    } else {
+        document.title = DEFAULT_META.title;
+        setMetaContent('meta[property="og:type"]', 'website');
+        setMetaContent('meta[property="og:title"]', DEFAULT_META.title);
+        setMetaContent('meta[property="og:description"]', DEFAULT_META.description);
+        setMetaContent('meta[property="og:url"]', DEFAULT_META.url);
+    }
+    setMetaContent('meta[property="og:image"]', DEFAULT_META.image);
+}
+
 // Toast уведомления
 function showToast(message, type = 'info') {
     const container = document.getElementById('toast-container') || (() => {
@@ -228,7 +265,7 @@ function initProductCalculator(product) {
     updatePayment();
 }
 
-function renderProductCard(product, withButtons = true, priority = false) {
+function renderProductCard(product, withButtons = true, priority = false, extraClass = '') {
     const id = parseInt(product.id);
     const price = parseFloat(product.price);
     const monthly = parseFloat(product.monthly_payment);
@@ -237,9 +274,14 @@ function renderProductCard(product, withButtons = true, priority = false) {
     const imageFile = escapeHtml(product.image || 'placeholder.jpg');
     const thumbSrc = `uploads/thumbs/${imageFile}`;
     const fullSrc = `uploads/${imageFile}`;
+    const baseName = imageFile.replace(/\.[^.]+$/, '');
     return `
-        <article class="product-card" data-id="${id}" aria-label="${escapeHtml(product.name)}">
-            <img src="${thumbSrc}" data-full-src="${fullSrc}" onerror="this.onerror=null;this.src=this.dataset.fullSrc" alt="${escapeHtml(product.name)}" ${imageLoading} decoding="async" width="450" height="300">
+        <article class="product-card ${extraClass}" data-id="${id}" aria-label="${escapeHtml(product.name)}">
+            <picture>
+                <source type="image/avif" srcset="uploads/thumbs/${baseName}.avif">
+                <source type="image/webp" srcset="uploads/thumbs/${baseName}.webp">
+                <img src="${thumbSrc}" data-full-src="${fullSrc}" onerror="this.onerror=null;this.src=this.dataset.fullSrc" alt="${escapeHtml(product.name)}" ${imageLoading} decoding="async" width="450" height="300">
+            </picture>
             <h3>${escapeHtml(product.name)}</h3>
             <p>${escapeHtml((product.description || '').substring(0, 100))}...</p>
             <div class="price">${formatPrice(price)} ₽</div>
@@ -295,6 +337,25 @@ function attachFormHandlers() {
             } catch(err) { showToast(err.message, 'error'); }
         });
         registerForm._listener = true;
+    }
+    const loadMoreBtn = document.getElementById('load-more');
+    if (loadMoreBtn && !loadMoreBtn._listener) {
+        const updateLoadMoreLabel = () => {
+            const left = document.querySelectorAll('.catalog-hidden').length;
+            if (!left) {
+                loadMoreBtn.style.display = 'none';
+                return;
+            }
+            loadMoreBtn.textContent = `Показать ещё (${left})`;
+        };
+        loadMoreBtn.addEventListener('click', () => {
+            document.querySelectorAll('.catalog-hidden').forEach((el, idx) => {
+                if (idx < 12) el.classList.remove('catalog-hidden');
+            });
+            updateLoadMoreLabel();
+        });
+        loadMoreBtn._listener = true;
+        updateLoadMoreLabel();
     }
 }
 
@@ -409,7 +470,7 @@ async function renderRequestsTable() {
 // Страницы
 const pages = {
     home: async () => {
-        const products = await getProducts();
+        const products = uniqueProducts(await getProducts());
         const latest = products.slice(0, 6);
         setTimeout(markFavButtons, 0);
         return `
@@ -590,12 +651,13 @@ const pages = {
         const min_term = params.min_term || '';
         const max_term = params.max_term || '';
         const availableOnly = params.available_only === '1';
-        let products = await getProducts({ search, min_price, max_price, min_term, max_term });
+        let products = uniqueProducts(await getProducts({ search, min_price, max_price, min_term, max_term }));
         if (availableOnly) products = products.filter(p => !(Number(p.is_busy) === 1 || p.is_busy === true));
         setTimeout(markFavButtons, 0);
         return `
             <div class="page-transition">
                 <h1>Каталог оборудования</h1>
+                <h2 class="sr-only">Список оборудования</h2>
                 <form id="filter-form" class="filter-form" aria-label="Фильтр каталога">
                     <div style="display:flex; gap:10px; flex-wrap:wrap; margin-bottom:20px;">
                         <input type="text" name="search" placeholder="Поиск" aria-label="Поиск по названию" value="${escapeHtml(search)}">
@@ -608,8 +670,9 @@ const pages = {
                     </div>
                 </form>
                 <section class="product-grid" aria-label="Каталог оборудования">
-                    ${products.map((p, i) => renderProductCard(p, true, i < 4)).join('')}
+                    ${products.map((p, i) => renderProductCard(p, true, i < 4, i >= 12 ? 'catalog-hidden' : '')).join('')}
                 </section>
+                ${products.length > 12 ? `<button type="button" id="load-more" class="btn load-more">Показать ещё (${products.length - 12})</button>` : ''}
             </div>
         `;
     },
@@ -633,11 +696,16 @@ const pages = {
         let amountToLease = price - advance - residual;
         if (amountToLease <= 0) amountToLease = price * 0.7;
         const defaultPayment = amountToLease / defaultTerm;
+        const imageFile = escapeHtml(product.image || 'placeholder.jpg');
+        const imageBase = imageFile.replace(/\.[^.]+$/, '');
         return `
             <div class="page-transition">
                 <h1>${escapeHtml(product.name)}</h1>
                 <article class="product-detail-layout" aria-label="${escapeHtml(product.name)}">
-                    <img class="product-detail-img" src="uploads/${escapeHtml(product.image || 'placeholder.jpg')}" alt="${escapeHtml(product.name)}" loading="eager" fetchpriority="high" decoding="async" width="600" height="400">
+                    <picture class="product-detail-picture">
+                        <source type="image/webp" srcset="uploads/${imageBase}.webp">
+                        <img class="product-detail-img" src="uploads/${imageFile}" alt="${escapeHtml(product.name)}" loading="eager" fetchpriority="high" decoding="async" width="600" height="400">
+                    </picture>
                     <div style="flex:1;">
                         <p>${escapeHtml(product.description)}</p>
                         <p><strong>Полная стоимость:</strong> ${formatPrice(price)} ₽</p>
@@ -645,12 +713,14 @@ const pages = {
                         <p><strong>Остаточная стоимость (${residualPercent}%):</strong> ${formatPrice(residual)} ₽</p>
                         <p class="buyout-note">Остаточная стоимость рассчитана для конкретной единицы техники и вносится при выкупе в конце срока договора.</p>
                         <div class="calculator">
-                            <h3>Калькулятор лизинга</h3>
-                            <label>Срок (мес): </label>
-                            <input type="range" id="term-slider" 
-                                   min="${lease_term_min}" max="${lease_term_max}" value="${defaultTerm}" step="1">
-                            <div style="margin-top:10px;"><span id="term-value">${defaultTerm}</span> мес.</div>
-                            <p><strong>Ежемесячный платёж:</strong> <span id="payment-display">${formatPrice(defaultPayment)}</span> ₽</p>
+                            <h2>Калькулятор лизинга</h2>
+                            <label for="term-slider">Срок лизинга, месяцев:
+                                <output id="term-value" for="term-slider">${defaultTerm}</output>
+                            </label>
+                            <input type="range" id="term-slider"
+                                   min="${lease_term_min}" max="${lease_term_max}" value="${defaultTerm}" step="1"
+                                   aria-describedby="payment-display">
+                            <p><strong>Ежемесячный платёж:</strong> <output id="payment-display" aria-live="polite">${formatPrice(defaultPayment)}</output> ₽</p>
                         </div>
                         ${isBusy ? '<p style="color:#b45309;font-weight:700;margin-top:1rem;">Этот товар уже оформлен другим клиентом или находится в обработке.</p>' : ''}
                         <div style="margin-top:1.5rem;">
@@ -787,8 +857,8 @@ const pages = {
                 <h1>Вход / Регистрация</h1>
                 <div id="auth-error" class="error" style="display:none"></div>
                 <div class="auth-grid">
-                    <div><h3>Вход</h3><form id="login-form"><input type="email" name="email" placeholder="Email" required><input type="password" name="password" placeholder="Пароль" required><button type="submit"><i class="fas fa-sign-in-alt"></i> Войти</button></form></div>
-                    <div><h3>Регистрация</h3><form id="register-form"><input type="text" name="name" placeholder="Имя" required><input type="email" name="email" placeholder="Email" required><input type="text" name="phone" placeholder="Телефон"><input type="password" name="password" placeholder="Пароль" required><button type="submit"><i class="fas fa-user-plus"></i> Зарегистрироваться</button></form></div>
+                    <div><h2>Вход</h2><form id="login-form"><input type="email" name="email" placeholder="Email" required><input type="password" name="password" placeholder="Пароль" required><button type="submit"><i class="fas fa-sign-in-alt"></i> Войти</button></form></div>
+                    <div><h2>Регистрация</h2><form id="register-form"><input type="text" name="name" placeholder="Имя" required><input type="email" name="email" placeholder="Email" required><input type="text" name="phone" placeholder="Телефон"><input type="password" name="password" placeholder="Пароль" required><button type="submit"><i class="fas fa-user-plus"></i> Зарегистрироваться</button></form></div>
                 </div>
             </div>
         `;
@@ -1115,6 +1185,7 @@ class Router {
             const privateRoutes = ['/cart', '/favorites', '/profile', '/admin', '/login'];
             robotsMeta.setAttribute('content', privateRoutes.includes(cleanPath) ? 'noindex, nofollow' : 'index, follow');
         }
+        if (matched !== 'product') updatePageMeta(null);
         document.getElementById('app').innerHTML = '<div class="loader-container"><div class="loader"></div></div>';
         try {
             const html = await pageFunc({ ...params, ...query, ...routeParams });
@@ -1124,7 +1195,10 @@ class Router {
                 const productId = routeParams.id;
                 if (productId) {
                     const prod = await getProduct(productId);
-                    if (prod) setTimeout(() => initProductCalculator(prod), 50);
+                    if (prod) {
+                        setTimeout(() => initProductCalculator(prod), 50);
+                        updatePageMeta(prod);
+                    }
                 }
             }
             this.updateActiveLinks();

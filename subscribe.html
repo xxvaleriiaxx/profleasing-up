@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Подписка на новости — ПрофиЛизинг</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: Arial, Helvetica, sans-serif; color: #1e2a36; background: #fff; }
+  .top { background: #2C3E50; color: #fff; padding: 14px 0; }
+  .wrap { max-width: 1100px; margin: 0 auto; padding: 0 28px; }
+  .top .wrap { display: flex; align-items: center; justify-content: space-between; }
+  .logo { display: flex; align-items: center; gap: 10px; font-size: 21px; font-weight: 700; color: #fff; text-decoration: none; }
+  .logo svg { width: 26px; height: 26px; }
+  .nav { display: flex; gap: 22px; font-size: 14px; }
+  .nav a { color: #e8eef4; text-decoration: none; }
+  h1 { font-size: 34px; margin: 38px 0 10px; }
+  .lead { color: #4b5563; font-size: 17px; margin: 0 0 26px; max-width: 760px; line-height: 1.5; }
+  .sub { background: #2C3E50; border-radius: 18px; padding: 30px 34px; color: #fff; display: grid; grid-template-columns: 1fr 1.2fr; gap: 34px; align-items: start; }
+  .sub h2 { margin: 0 0 10px; font-size: 26px; }
+  .sub p { margin: 0 0 8px; font-size: 15px; line-height: 1.5; color: #dbe5ee; }
+  form { background: #fff; border-radius: 14px; padding: 20px 22px; color: #1e2a36; }
+  label.field { display: block; font-size: 13px; font-weight: 700; margin-bottom: 6px; }
+  input[type=text], input[type=email] { width: 100%; padding: 11px 13px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 14px; margin-bottom: 14px; }
+  .hint { font-size: 12px; color: #64748b; margin: -10px 0 14px; }
+  .check { display: flex; gap: 9px; align-items: flex-start; font-size: 12.5px; line-height: 1.45; color: #334155; margin: 4px 0 16px; }
+  .check input { margin-top: 2px; width: 16px; height: 16px; }
+  .check a { color: #0077B6; }
+  button { background: #0077B6; color: #fff; border: none; border-radius: 9px; padding: 12px 22px; font-weight: 700; font-size: 15px; cursor: pointer; }
+  button:disabled { background: #94a3b8; cursor: not-allowed; }
+  .msg { font-size: 13px; margin-top: 12px; color: #475569; }
+  .msg.error { color: #b91c1c; }
+  .msg.success { color: #166534; }
+  .footer { margin-top: 28px; color: #64748b; font-size: 13px; }
+  .footer a { color: #0077B6; }
+  @media (max-width: 760px) { .sub { grid-template-columns: 1fr; padding: 22px; } .nav { display: none; } }
+</style>
+</head>
+<body>
+<div class="top"><div class="wrap">
+  <a class="logo" href="index.html#/"><svg viewBox="0 0 28 28" fill="none"><path d="M3 23V5M3 23H25" stroke="#0096d6" stroke-width="3"/><path d="M6 18L12 10L17 14L24 5" stroke="#0096d6" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>ПрофиЛизинг</a>
+  <div class="nav"><a href="index.html#/">Главная</a><a href="index.html#/about">О нас</a><a href="index.html#/catalog">Каталог</a><a href="index.html#/contacts">Контакты</a><a href="articles/lizing-tehniki.html">Статьи</a></div>
+</div></div>
+<div class="wrap">
+  <h1>Подписка на новости ПрофиЛизинг</h1>
+  <p class="lead">Раз в две недели присылаем обзоры техники, изменения условий лизинга и полезные чек-листы для подготовки сделки. Без спама и рекламных рассылок.</p>
+  <div class="sub">
+    <div>
+      <h2>Новости лизинга — раз в две недели</h2>
+      <p>После отправки формы на e-mail придёт письмо со ссылкой для подтверждения подписки (double opt-in). Только после перехода по ссылке адрес попадёт в активную базу.</p>
+      <p>Вы можете отписаться в любой момент — ссылка «Отписаться» есть в каждом письме.</p>
+    </div>
+    <form id="subscribe-form" action="api/subscribe.php" method="post" novalidate>
+      <label class="field" for="sub-name">Имя</label>
+      <input id="sub-name" name="name" type="text" autocomplete="name" maxlength="60" placeholder="Как к вам обращаться">
+      <label class="field" for="sub-email">E-mail</label>
+      <input id="sub-email" name="email" type="email" autocomplete="email" required placeholder="name@company.ru" aria-describedby="sub-email-hint">
+      <div class="hint" id="sub-email-hint">Например: name@company.ru</div>
+      <label class="check">
+        <input id="sub-consent" name="consent" type="checkbox" value="1" required>
+        Я согласен(на) на обработку персональных данных и получение писем о лизинге. <a href="index.html#/contacts">Политика конфиденциальности</a>
+      </label>
+      <button id="sub-submit" type="submit" disabled>Подписаться</button>
+      <p class="msg" id="form-message" role="alert" aria-live="polite"></p>
+    </form>
+  </div>
+  <p class="footer"><a href="index.html#/">← Вернуться на главную</a> · <a href="articles/lizing-tehniki.html">Статьи о лизинге</a></p>
+</div>
+<script>
+(function () {
+  var form = document.getElementById('subscribe-form');
+  var nameInput = document.getElementById('sub-name');
+  var emailInput = document.getElementById('sub-email');
+  var consent = document.getElementById('sub-consent');
+  var submit = document.getElementById('sub-submit');
+  var message = document.getElementById('form-message');
+  consent.addEventListener('change', function () { submit.disabled = !consent.checked; });
+  form.addEventListener('submit', function (event) {
+    event.preventDefault();
+    message.className = 'msg';
+    if (!emailInput.checkValidity() || !consent.checked) {
+      message.textContent = 'Проверьте e-mail и подтвердите согласие.';
+      message.classList.add('error');
+      return;
+    }
+    submit.disabled = true;
+    fetch('api/subscribe.php', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        name: nameInput.value.trim(),
+        email: emailInput.value.trim(),
+        consent: consent.checked
+      })
+    }).then(function (response) { return response.json(); }).then(function (data) {
+      message.textContent = data.message || 'Готово.';
+      message.classList.add(data.success ? 'success' : 'error');
+      if (data.success) form.reset();
+    }).catch(function () {
+      message.textContent = 'Не удалось подписаться. Попробуйте позже.';
+      message.classList.add('error');
+    }).finally(function () { submit.disabled = !consent.checked; });
+  });
+})();
+</script>
+</body>
+</html>

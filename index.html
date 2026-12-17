@@ -3,34 +3,44 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
-    <title>ПрофиЛизинг – технологичный лизинг оборудования</title>
-    <meta name="description" content="Лизинг строительной и промышленной техники с выкупом, продлением или возвратом. Каталог, онлайн-заявка, личный кабинет.">
+    <title>ПрофиЛизинг — лизинг строительной техники с выкупом</title>
+    <meta name="description" content="Каталог из 25 единиц техники: экскаваторы, краны, погрузчики. Расчёт платежа онлайн.">
     <meta name="robots" content="index, follow">
     <meta name="theme-color" content="#2C3E50">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="ПрофиЛизинг — лизинг строительной техники с выкупом">
+    <meta property="og:description" content="Каталог из 25 единиц техники: экскаваторы, краны, погрузчики.">
+    <meta property="og:image" content="https://profleasing.great-site.net/uploads/og-cover.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:url" content="https://profleasing.great-site.net/">
+    <meta property="og:locale" content="ru_RU">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="preload" href="fonts/inter-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="vendor/fontawesome/css/all.min.css">
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
+    <a class="skip-link" href="#main-content">Перейти к содержимому</a>
     <header>
         <div class="container header-flex">
             <div class="logo">
-                <a href="#/"><i class="fas fa-chart-line"></i> ПрофиЛизинг</a>
+                <a href="#/"><i class="fas fa-chart-line" aria-hidden="true"></i> ПрофиЛизинг</a>
             </div>
-            <button class="mobile-menu-toggle" id="mobileMenuToggle" aria-label="Открыть меню" aria-controls="mainNav" aria-expanded="false"><i class="fas fa-bars"></i></button>
+            <button class="mobile-menu-toggle" id="mobileMenuToggle" aria-label="Открыть меню" aria-controls="mainNav" aria-expanded="false"><i class="fas fa-bars" aria-hidden="true"></i></button>
             <nav id="mainNav" aria-label="Основная навигация">
                 <ul>
-                    <li><a href="#/"><i class="fas fa-home"></i> Главная</a></li>
-                    <li><a href="#/about"><i class="fas fa-info-circle"></i> О нас</a></li>
-                    <li><a href="#/catalog"><i class="fas fa-tools"></i> Каталог</a></li>
-                    <li><a href="#/contacts"><i class="fas fa-envelope"></i> Контакты</a></li>
-                    <li><a href="#/delivery"><i class="fas fa-truck"></i> Доставка</a></li>
-                    <li><a href="#/favorites" rel="nofollow"><i class="fas fa-heart"></i> Избранное</a></li>
-                    <li><a href="#/cart" rel="nofollow"><i class="fas fa-shopping-cart"></i> Корзина</a></li>
+                    <li><a href="#/"><i class="fas fa-home" aria-hidden="true"></i> Главная</a></li>
+                    <li><a href="#/about"><i class="fas fa-info-circle" aria-hidden="true"></i> О нас</a></li>
+                    <li><a href="#/catalog"><i class="fas fa-tools" aria-hidden="true"></i> Каталог</a></li>
+                    <li><a href="articles/lizing-tehniki.html"><i class="fas fa-newspaper" aria-hidden="true"></i> Статьи</a></li>
+                    <li><a href="#/contacts"><i class="fas fa-envelope" aria-hidden="true"></i> Контакты</a></li>
+                    <li><a href="#/delivery"><i class="fas fa-truck" aria-hidden="true"></i> Доставка</a></li>
+                    <li><a href="#/favorites" rel="nofollow"><i class="fas fa-heart" aria-hidden="true"></i> Избранное</a></li>
+                    <li><a href="#/cart" rel="nofollow"><i class="fas fa-shopping-cart" aria-hidden="true"></i> Корзина</a></li>
                     <li id="auth-nav"></li>
-                    <li id="admin-nav" style="display:none;"><a href="#/admin"><i class="fas fa-user-shield"></i> Админка</a></li>
+                    <li id="admin-nav" style="display:none;"><a href="#/admin"><i class="fas fa-user-shield" aria-hidden="true"></i> Админка</a></li>
                 </ul>
             </nav>
         </div>
@@ -45,31 +55,32 @@
     <footer>
         <div class="container footer-grid">
             <div>
-                <h4>ПрофиЛизинг</h4>
+                <h3>ПрофиЛизинг</h3>
                 <p>© 2025 Все права защищены<br>Лизинг оборудования с гибкими условиями</p>
+                <p><a href="articles/lizing-tehniki.html">Статьи</a> · <a href="subscribe.html">Подписка на новости</a></p>
             </div>
             <div>
-                <h4>Контакты</h4>
-                <p><i class="fas fa-phone-alt"></i> +7 (495) 123-45-67<br>
-                <i class="fas fa-envelope"></i> info@profleasing.ru<br>
-                <i class="fas fa-map-marker-alt"></i> Москва, ул. Лизинговая, 10</p>
+                <h3>Контакты</h3>
+                <p><i class="fas fa-phone-alt" aria-hidden="true"></i> <a href="tel:+74951234567">+7 (495) 123-45-67</a><br>
+                <i class="fas fa-envelope" aria-hidden="true"></i> <a href="mailto:info@profleasing.ru">info@profleasing.ru</a><br>
+                <i class="fas fa-map-marker-alt" aria-hidden="true"></i> Москва, ул. Лизинговая, 10</p>
             </div>
             <div>
-                <h4>Режим работы</h4>
+                <h3>Режим работы</h3>
                 <p>Пн-Пт: 9:00–19:00<br>Сб: 10:00–16:00<br>Вс: выходной</p>
             </div>
             <div>
-                <h4>Мы в соцсетях</h4>
-                <div class="social-icons">
-                    <a href="#"><i class="fab fa-vk"></i></a>
-                    <a href="#"><i class="fab fa-telegram"></i></a>
-                    <a href="#"><i class="fab fa-whatsapp"></i></a>
+                <h3>Мы в соцсетях</h3>
+                <div class="social-icons" aria-label="ПрофиЛизинг в социальных сетях">
+                    <a href="https://vk.com/profleasing" aria-label="ПрофиЛизинг во ВКонтакте" target="_blank" rel="noopener noreferrer"><i class="fab fa-vk" aria-hidden="true"></i></a>
+                    <a href="https://t.me/profleasing" aria-label="ПрофиЛизинг в Telegram" target="_blank" rel="noopener noreferrer"><i class="fab fa-telegram" aria-hidden="true"></i></a>
+                    <a href="https://wa.me/74951234567" aria-label="ПрофиЛизинг в WhatsApp" target="_blank" rel="noopener noreferrer"><i class="fab fa-whatsapp" aria-hidden="true"></i></a>
                 </div>
             </div>
         </div>
     </footer>
 
-    <script src="js/api.js"></script>
-    <script src="js/app.js"></script>
+    <script src="js/api.js" defer></script>
+    <script src="js/app.js" defer></script>
 </body>
 </html>
