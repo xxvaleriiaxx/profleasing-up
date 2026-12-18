@@ -30,6 +30,15 @@
     --transition: all 0.25s ease;
 }
 
+.fa-icon {
+    width: 1em;
+    height: 1em;
+    display: inline-block;
+    vertical-align: -0.125em;
+    fill: currentColor;
+    flex-shrink: 0;
+}
+
 * {
     margin: 0;
     padding: 0;
@@ -170,7 +179,14 @@ nav a:hover, nav a.active {
 /* Main content */
 main {
     flex: 1;
+    min-height: 100vh;
     padding: 2rem 0;
+}
+
+.footer-grid p a {
+    display: inline-block;
+    min-height: 24px;
+    line-height: 24px;
 }
 
 /* Loader */
@@ -1758,7 +1774,7 @@ header .container {
     display: block;
     max-width: 100%;
 }
-.product-card .catalog-hidden {
+.product-card.catalog-hidden {
     display: none;
 }
 .load-more {
