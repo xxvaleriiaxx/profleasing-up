@@ -72,8 +72,27 @@ $base = rtrim(str_replace('\\', '/', dirname(dirname($_SERVER['SCRIPT_NAME'] ?? 
 $confirmUrl = $scheme . $host . $base . '/confirm.php?token=' . urlencode($token) . '&email=' . urlencode($email);
 
 $subject = 'Подтвердите подписку на новости ПрофиЛизинг';
-$body = "Здравствуйте, {$name}!\n\nПодтвердите подписку на новости ПрофиЛизинг по ссылке:\n{$confirmUrl}\n\nЕсли вы не подписывались, просто удалите это письмо.";
-$headers = "From: info@profleasing.ru\r\nContent-Type: text/plain; charset=utf-8\r\n";
+$siteUrl = $scheme . $host . $base . '/';
+$templatePath = __DIR__ . '/../email/subscribe-confirm.html';
+if (is_file($templatePath)) {
+    $body = (string)file_get_contents($templatePath);
+    $body = str_replace(
+        ['{{name}}', '{{confirm_url}}', '{{site_url}}'],
+        [
+            htmlspecialchars($name, ENT_QUOTES, 'UTF-8'),
+            htmlspecialchars($confirmUrl, ENT_QUOTES, 'UTF-8'),
+            htmlspecialchars($siteUrl, ENT_QUOTES, 'UTF-8')
+        ],
+        $body
+    );
+    $headers = "From: ПрофиЛизинг <info@profleasing.ru>\r\n"
+        . "Reply-To: info@profleasing.ru\r\n"
+        . "MIME-Version: 1.0\r\n"
+        . "Content-Type: text/html; charset=utf-8\r\n";
+} else {
+    $body = "Здравствуйте, {$name}!\n\nПодтвердите подписку на новости ПрофиЛизинг по ссылке:\n{$confirmUrl}\n\nЕсли вы не подписывались, просто удалите это письмо.";
+    $headers = "From: info@profleasing.ru\r\nContent-Type: text/plain; charset=utf-8\r\n";
+}
 @mail($email, $subject, $body, $headers);
 
 echo json_encode([
