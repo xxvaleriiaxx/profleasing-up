@@ -21,7 +21,7 @@ function uniqueProducts(products) {
 }
 
 // Цели Яндекс Метрики (учебный идентификатор счётчика)
-const YM_COUNTER_ID = 12345678;
+const YM_COUNTER_ID = 115200628;
 function reachGoal(name) {
     if (typeof window.ym === 'function') {
         window.ym(YM_COUNTER_ID, 'reachGoal', name);
