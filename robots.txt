@@ -3,4 +3,4 @@ Allow: /
 Disallow: /api/
 Disallow: /tests/
 
-Sitemap: https://profleasing.great-site.net/sitemap.xml
+Sitemap: https://profleasing-up.great-site.net/sitemap.xml

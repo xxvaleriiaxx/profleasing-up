@@ -80,8 +80,8 @@ function icon(name, extraClass = '') {
 const DEFAULT_META = {
     title: 'ПрофиЛизинг — лизинг строительной техники с выкупом',
     description: 'Каталог из 25 единиц техники: экскаваторы, краны, погрузчики.',
-    image: 'https://profleasing.great-site.net/uploads/og-cover.jpg',
-    url: 'https://profleasing.great-site.net/'
+    image: 'https://profleasing-up.great-site.net/uploads/og-cover.jpg',
+    url: 'https://profleasing-up.great-site.net/'
 };
 
 function setMetaContent(selector, content) {
@@ -97,7 +97,7 @@ function updatePageMeta(product) {
         setMetaContent('meta[property="og:type"]', 'product');
         setMetaContent('meta[property="og:title"]', title);
         setMetaContent('meta[property="og:description"]', desc);
-        setMetaContent('meta[property="og:url"]', `https://profleasing.great-site.net/#/product/${product.id}`);
+        setMetaContent('meta[property="og:url"]', `https://profleasing-up.great-site.net/#/product/${product.id}`);
     } else {
         document.title = DEFAULT_META.title;
         setMetaContent('meta[property="og:type"]', 'website');
