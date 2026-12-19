@@ -1321,7 +1321,7 @@ class Router {
                 // Пункт «Админка» в основном меню больше не дублируем
                 adminNav.style.display = 'none';
             } else {
-                authNav.innerHTML = `<li><a href="#/login" rel="nofollow">${icon('sign-in-alt')} Вход</a></li>`;
+                authNav.innerHTML = `<a href="#/login" rel="nofollow">${icon('sign-in-alt')} Вход</a>`;
                 adminNav.style.display = 'none';
             }
         } catch(e) { console.error(e); }
